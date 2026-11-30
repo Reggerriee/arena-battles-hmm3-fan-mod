@@ -7,6 +7,8 @@ permissions:
   contents: read
 jobs:
   build:
+    outputs:
+      package_name: ${{ steps.package_name.outputs.name }}
     name: Build (${{ matrix.platform }})
     strategy:
       # Arena Battles: one failing platform must not cancel the others
@@ -2084,12 +2086,14 @@ jobs:
       run: perl -i -pe 's/versionCode (\d+)/$x=$1+2; "versionCode $x"/e' android/vcmi-app/build.gradle
 
     - name: Build Number
+      id: package_name
       run: |
         source '${{github.workspace}}/CI/get_package_name.sh'
         if [ '${{ matrix.artifact_platform }}' ]; then
           VCMI_PACKAGE_FILE_NAME+="-${{ matrix.artifact_platform }}"
         fi
         echo VCMI_PACKAGE_FILE_NAME="$VCMI_PACKAGE_FILE_NAME" >> $GITHUB_ENV
+        echo "name=$VCMI_PACKAGE_FILE_NAME" >> "$GITHUB_OUTPUT"
         echo VCMI_PACKAGE_BUILD="$VCMI_PACKAGE_BUILD" >> $GITHUB_ENV
         echo VCMI_PACKAGE_NAME_SUFFIX="$VCMI_PACKAGE_NAME_SUFFIX" >> $GITHUB_ENV
         echo VCMI_PACKAGE_GOLDMASTER="$VCMI_PACKAGE_GOLDMASTER" >> $GITHUB_ENV
@@ -2295,12 +2299,13 @@ jobs:
     - name: Build Number
       run: |
         source '${{github.workspace}}/CI/get_package_name.sh'
-        VCMI_PACKAGE_FILE_NAME+="-${{ matrix.arch }}"
+        VCMI_PACKAGE_FILE_NAME="$BUILT_PACKAGE_NAME"
         echo VCMI_PACKAGE_FILE_NAME="$VCMI_PACKAGE_FILE_NAME" >> $GITHUB_ENV
         echo VCMI_PACKAGE_BUILD="$VCMI_PACKAGE_BUILD" >> $GITHUB_ENV
         echo VCMI_PACKAGE_NAME_SUFFIX="$VCMI_PACKAGE_NAME_SUFFIX" >> $GITHUB_ENV
         echo VCMI_PACKAGE_GOLDMASTER="$VCMI_PACKAGE_GOLDMASTER" >> $GITHUB_ENV
       env:
+        BUILT_PACKAGE_NAME: ${{ needs.build.outputs.package_name }}
         PULL_REQUEST: ${{ github.event.pull_request.number }}
 
     - name: Download Artifact
