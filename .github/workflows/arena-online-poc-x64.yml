@@ -46,7 +46,7 @@ jobs:
       shell: bash
       run: |
         git merge-base --is-ancestor 7eb6edfed347738828e88111b72940d6ff453474 HEAD
-        base64 --decode | gzip --decompress > "$RUNNER_TEMP/arena-online-poc.patch" <<'ARENA_POC_PATCH'
+        base64 --decode <<'ARENA_POC_PATCH' | gzip --decompress > "$RUNNER_TEMP/arena-online-poc.patch"
         H4sIAAAAAAACA5z7e5OCXLjlCf5d+SleD2KIFOeoXJRRFPGKiMhFBWcGEbkIAqKiIqifvXmrJ2JiIqarutuMzAgvbDd7P89av0WQluc4/yCI6yX/
         HP6Lv1j3/zrc7OhgHpIksO//NbxEiR0l/yXHNy8png/+fZNJIiEKvMj+T/9+if4x/+8d9xfZr38cL7D/CS+W/U+jXicw7M+LLDv9p/6/P/7zP4m6
         bVlN7A9BkH/+y7Kf/xU9guAPhuH/299K0/8g9f9e/wdu/Pdm4x+a/oPzP/i//Yd5uNvxITn9x//jn//4H2P+13/8939f98KDa9+LV/+fxbP/9u9H
