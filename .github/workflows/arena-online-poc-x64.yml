@@ -1659,6 +1659,8 @@ jobs:
         job-summary: ""           # <-- disable built-in summary to avoid duplicate block
 
     - name: Setup compiler cache for branch builds
+      id: compiler_cache
+      continue-on-error: true
       uses: hendrikmuhs/ccache-action@v1.2
       if: ${{ github.event.number == '' }}
       with:
@@ -1756,7 +1758,12 @@ jobs:
       run: |
         & $env:CONANRUN_PWSH_SCRIPT
 
-        cmake --preset ${{ matrix.preset }}
+        if ('${{ steps.compiler_cache.outcome }}' -eq 'success' -and (Get-Command sccache -ErrorAction SilentlyContinue)) {
+          cmake --preset ${{ matrix.preset }}
+        } else {
+          cmake --preset ${{ matrix.preset }} -DENABLE_CCACHE=OFF -DCMAKE_C_COMPILER_LAUNCHER= -DCMAKE_CXX_COMPILER_LAUNCHER=
+        }
+        exit $LASTEXITCODE
       shell: pwsh
 
     - name: Build
@@ -1899,7 +1906,7 @@ jobs:
   windows-installer:
     needs: build
     # Arena Battles: also run when an unrelated platform failed (missing Windows packages make this job fail on its own)
-    if: ${{ !cancelled() }}
+    if: ${{ needs.build.result == 'success' }}
     name: Create Windows Installer (${{ matrix.arch }})
     strategy:
       matrix:
