@@ -574,6 +574,96 @@ jobs:
         ARENA_VISUAL_PATCH
         git apply --check "$RUNNER_TEMP/arena-visual.patch"
         git apply "$RUNNER_TEMP/arena-visual.patch"
+        base64 --decode <<'ARENA_PORTRAIT_PATCH' | gzip -dc > "$RUNNER_TEMP/arena-portrait.patch"
+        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
+        F4sD9rUCQAAA
+        ARENA_PORTRAIT_PATCH
+        git apply --check "$RUNNER_TEMP/arena-portrait.patch"
+        git apply "$RUNNER_TEMP/arena-portrait.patch"
         base64 --decode > "Mods/arenabattles/Content/Sprites/arena/ArenaTournamentBack_0.png" <<'ARENA_ROOM_BUTTON'
         iVBORw0KGgoAAAANSUhEUgAAAKUAAAAoCAYAAACfBTrcAAAIO0lEQVR4nO2ceVRU1x3HvzPAsDog
         i6CUwYW1qIgJARGQsMgyJMYGBANp05Om2kStNlFOY/XEo4ml9mhatQejORpTFMUsUMUQUXAh0WCE
