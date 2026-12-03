@@ -955,6 +955,52 @@ jobs:
         ARENA_PROFILE_PATCH
         git apply --check "$RUNNER_TEMP/arena-profile.patch"
         git apply "$RUNNER_TEMP/arena-profile.patch"
+        base64 --decode <<'ARENA_GENERATOR_PATCH' | gzip -dc > "$RUNNER_TEMP/arena-generator.patch"
+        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
+        ARENA_GENERATOR_PATCH
+        git apply --check "$RUNNER_TEMP/arena-generator.patch"
+        git apply "$RUNNER_TEMP/arena-generator.patch"
         base64 --decode > "Mods/arenabattles/Content/Sprites/arena/ArenaTournamentBack_0.png" <<'ARENA_ROOM_BUTTON'
         iVBORw0KGgoAAAANSUhEUgAAAKUAAAAoCAYAAACfBTrcAAAIO0lEQVR4nO2ceVRU1x3HvzPAsDog
         i6CUwYW1qIgJARGQsMgyJMYGBANp05Om2kStNlFOY/XEo4ml9mhatQejORpTFMUsUMUQUXAh0WCE
